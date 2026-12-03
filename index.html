@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#2E7D5B" />
-  <title>절약 가계부</title>
+  <title>가계부</title>
   <style>
-    /* 외부 CDN 없이 어디서나 깨지지 않는 순수 CSS 시스템 */
     :root {
       --sage-900: #1B4F39;
       --sage-700: #24664A;
@@ -46,7 +45,6 @@
       min-height: 100vh;
     }
 
-    /* 모바일 앱 컨테이너 */
     .app-container {
       width: 100%;
       max-width: 480px;
@@ -58,7 +56,6 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
     }
 
-    /* 상단 헤더 (실버 푸들 + 월 선택기 + 알림 벨만 깔끔하게 배치) */
     .app-header {
       background-color: var(--sage-500);
       color: var(--white);
@@ -151,7 +148,6 @@
       justify-content: center;
     }
 
-    /* 메인 콘텐츠 영역 */
     .main-view {
       flex: 1;
       padding: 16px 16px 96px;
@@ -170,7 +166,6 @@
       display: flex;
     }
 
-    /* 공통 카드 스타일 */
     .card {
       background: var(--white);
       border: 1px solid var(--cream-200);
@@ -199,7 +194,6 @@
       margin-top: 2px;
     }
 
-    /* 남은금액 히어로 박스 */
     .balance-hero {
       background: var(--sage-50);
       border: 1px solid var(--sage-100);
@@ -255,7 +249,6 @@
       margin-top: 8px;
     }
 
-    /* 스케치 4칸 그리드: 급여 / 급여외 수익금 / 고정지출 / 고정지출외 */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -307,7 +300,6 @@
       color: var(--danger);
     }
 
-    /* 버튼 스타일 */
     .btn-sm {
       border: none;
       background: var(--sage-50);
@@ -357,7 +349,6 @@
       cursor: pointer;
     }
 
-    /* 리스트 아이템 & 배지 */
     .item-list {
       display: flex;
       flex-direction: column;
@@ -403,7 +394,6 @@
       border: 1px dashed var(--cream-200);
     }
 
-    /* 입력 폼 요소 */
     .form-group {
       display: flex;
       flex-direction: column;
@@ -446,7 +436,6 @@
       background: var(--white);
     }
 
-    /* 달력 그리드 */
     .cal-weekdays, .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -504,7 +493,6 @@
       color: var(--white);
     }
 
-    /* 계산기 패드 */
     .calc-pad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -546,7 +534,6 @@
       font-size: 13px;
     }
 
-    /* 하단 5탭 네비게이션 바 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -598,7 +585,6 @@
       box-shadow: 0 3px 10px rgba(46, 125, 91, 0.3);
     }
 
-    /* 모달 & 토스트 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -661,11 +647,9 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- 상단 헤더: 실버 푸들 SVG + 월 선택기 + 알림 벨만 배치 -->
     <header class="app-header">
       <div class="header-left">
         <div class="poodle-badge" aria-label="실버 푸들 아이콘">
-          <!-- 귀여운 실버 푸들 인라인 SVG -->
           <svg viewBox="0 0 64 64" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="15" cy="30" r="7.5" fill="#CBD2D9" stroke="#3B4252" stroke-width="2"/>
             <circle cx="13.5" cy="36.5" r="6.5" fill="#B8C1CC" stroke="#3B4252" stroke-width="2"/>
@@ -706,17 +690,13 @@
 
     <div class="toast" id="toast"></div>
 
-    <!-- 메인 화면 영역 -->
     <main class="main-view">
-
-      <!-- 1. [홈(요약)] 탭 -->
       <section class="tab-panel active" id="panel-home">
-        <!-- 카드 1: 남은금액 & 수입 -->
         <div class="card">
           <div class="card-header">
             <div>
               <div class="card-title" id="home-card-month">12월 요약</div>
-              <div class="card-sub">각 칸을 눌러 직접 금액을 입력·수정하세요</div>
+              <div class="card-sub">각 칸을 눌러 직접 금액을 입력·수정하세요 (1원 단위 가능)</div>
             </div>
           </div>
 
@@ -770,7 +750,6 @@
           </div>
         </div>
 
-        <!-- 카드 2: 고정지출 & 만료 체크 -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -782,7 +761,6 @@
           <div class="item-list" id="home-fixed-list"></div>
         </div>
 
-        <!-- 카드 3: 고정지출외 지출항목 & 예산 알림 -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -795,7 +773,6 @@
         </div>
       </section>
 
-      <!-- 2. [달력·내역] 탭 -->
       <section class="tab-panel" id="panel-calendar">
         <div class="card">
           <div class="card-header">
@@ -820,7 +797,6 @@
         </div>
       </section>
 
-      <!-- 3. [+ 지출/수입 입력] 탭 -->
       <section class="tab-panel" id="panel-entry">
         <div class="card">
           <div class="card-header">
@@ -833,9 +809,8 @@
 
           <form id="entry-form">
             <div class="form-group">
-              <label for="entry-amount" id="entry-amount-label">총 결제금액 (원)</label>
+              <label for="entry-amount" id="entry-amount-label">총 결제금액 (원, 1원 단위 가능)</label>
               <input type="text" id="entry-amount" inputmode="numeric" placeholder="0" required />
-              <!-- 내장 사칙연산 계산기 -->
               <div class="calc-pad">
                 <button type="button" class="calc-key" onclick="calcInput('7')">7</button>
                 <button type="button" class="calc-key" onclick="calcInput('8')">8</button>
@@ -921,13 +896,12 @@
         </div>
       </section>
 
-      <!-- 4. [고정비·만료] 탭 -->
       <section class="tab-panel" id="panel-fixed">
         <div class="card">
           <div class="card-header">
             <div>
               <div class="card-title">고정지출 등록</div>
-              <div class="card-sub">만료일·갱신일을 넣으면 D-Day를 자동 계산합니다</div>
+              <div class="card-sub">1원 단위 입력 가능 · 만료일·갱신일 입력 시 D-Day 자동 계산</div>
             </div>
           </div>
 
@@ -935,7 +909,7 @@
             <input type="hidden" id="fixed-edit-id" value="" />
             <div class="form-group">
               <label for="fixed-name">고정지출 항목명</label>
-              <input type="text" id="fixed-name" placeholder="예: 월세, 휴대폰 요금, 구독서비스" required />
+              <input type="text" id="fixed-name" placeholder="예: 키움, 월세, 휴대폰 요금" required />
             </div>
 
             <div class="form-row-3">
@@ -969,7 +943,6 @@
         </div>
       </section>
 
-      <!-- 5. [설정/초기화] 탭 -->
       <section class="tab-panel" id="panel-settings">
         <div class="card">
           <div class="card-header">
@@ -984,10 +957,8 @@
           </div>
         </div>
       </section>
-
     </main>
 
-    <!-- 하단 5탭 네비게이션 -->
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">
         <span>홈(요약)</span>
@@ -1006,7 +977,6 @@
       </button>
     </nav>
 
-    <!-- 급여 입력/수정 모달 -->
     <div class="modal-backdrop" id="salary-modal">
       <div class="modal-box">
         <div class="card-header">
@@ -1014,14 +984,13 @@
           <button type="button" class="mini-btn" onclick="closeModal('salary-modal')">닫기</button>
         </div>
         <div class="form-group">
-          <label for="salary-input">월 급여 금액 (원)</label>
+          <label for="salary-input">월 급여 금액 (원, 1원 단위 가능)</label>
           <input type="number" id="salary-input" min="0" step="1" inputmode="numeric" placeholder="0" />
         </div>
         <button type="button" class="btn-primary" id="btn-save-salary">저장하기</button>
       </div>
     </div>
 
-    <!-- 지출 카테고리 및 목표 예산 추가/수정 모달 -->
     <div class="modal-backdrop" id="category-modal">
       <div class="modal-box">
         <div class="card-header">
@@ -1033,14 +1002,13 @@
           <input type="text" id="cat-name-input" placeholder="예: 식비, 카페·간식, 카드할부, 모임비" />
         </div>
         <div class="form-group">
-          <label for="cat-budget-input">월 목표 예산 (원, 0원 입력 시 제한 없음)</label>
+          <label for="cat-budget-input">월 목표 예산 (원, 1원 단위 가능 · 0원 시 제한 없음)</label>
           <input type="number" id="cat-budget-input" min="0" step="1" inputmode="numeric" placeholder="0" />
         </div>
         <button type="button" class="btn-primary" id="btn-save-category">항목 저장하기</button>
       </div>
     </div>
 
-    <!-- 자동 알림(예산 초과 / 고정비 만료 임박) 모달 -->
     <div class="modal-backdrop" id="alert-modal">
       <div class="modal-box">
         <div class="card-header">
@@ -1053,18 +1021,24 @@
   </div>
 
   <script>
-    // ==================== 상태 관리 및 안전한 localStorage ====================
     const STORAGE_KEY = 'poodle_ledger_clean_v1';
-    const TODAY_ISO = '2026-12-03';
+
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function createEmptyState() {
       return {
         year: 2026,
         month: 12,
-        salaries: {},       // { "2026-12": 0 }
-        categories: [],     // [{ name: "식비", budget: 0 }] - 초기 완전 빈 상태
-        fixedExpenses: [],  // [{ id, name, amount, payDay, expiryDate }]
-        transactions: []    // [{ id, type, date, category, desc, payment, totalAmount, installments }]
+        salaries: {},
+        categories: [],
+        fixedExpenses: [],
+        transactions: []
       };
     }
 
@@ -1099,7 +1073,6 @@
       }
     }
 
-    // ==================== 유틸리티 함수 ====================
     function formatWon(value) {
       const num = Math.round(Number(value) || 0);
       return num.toLocaleString('ko-KR') + '원';
@@ -1119,7 +1092,7 @@
       if (!expiryDate) {
         return { text: '만료일 없음', cls: 'badge-neutral', urgent: false, diff: null };
       }
-      const today = new Date(TODAY_ISO + 'T00:00:00');
+      const today = new Date(getTodayIso() + 'T00:00:00');
       const target = new Date(expiryDate + 'T00:00:00');
       if (isNaN(target.getTime())) {
         return { text: '만료일 없음', cls: 'badge-neutral', urgent: false, diff: null };
@@ -1150,7 +1123,6 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // ==================== 월별 데이터 계산 및 알림 수집 ====================
     function computeSummary() {
       const mKey = getMonthKey();
       const salary = Number(state.salaries[mKey]) || 0;
@@ -1193,7 +1165,6 @@
     function collectAlerts(summary) {
       const alerts = [];
 
-      // 고정비 만료 체크 (7일 이내 또는 만료됨)
       state.fixedExpenses.forEach(fx => {
         const info = getExpiryInfo(fx.expiryDate);
         if (info.urgent) {
@@ -1205,7 +1176,6 @@
         }
       });
 
-      // 카테고리 예산 80% 주의 / 100% 초과 체크
       state.categories.forEach(cat => {
         const budget = Number(cat.budget) || 0;
         const spent = summary.spentByCategory[cat.name] || 0;
@@ -1230,7 +1200,6 @@
       return alerts;
     }
 
-    // ==================== 전체 화면 렌더링 ====================
     function renderAll() {
       const summary = computeSummary();
       const alerts = collectAlerts(summary);
@@ -1268,7 +1237,6 @@
       bar.style.width = rate + '%';
       bar.className = 'progress-fill' + (rate < 20 && summary.totalIncome > 0 ? ' low' : '');
 
-      // 고정지출 목록 미리보기
       const homeFixedList = document.getElementById('home-fixed-list');
       if (state.fixedExpenses.length === 0) {
         homeFixedList.innerHTML = `<div class="empty-box">등록된 고정지출이 없습니다.<br/>우측 상단 <strong>+ 고정지출 추가</strong>를 눌러 입력해 주세요.</div>`;
@@ -1292,7 +1260,6 @@
         }).join('');
       }
 
-      // 고정지출외 카테고리 & 예산 현황
       const homeCatList = document.getElementById('home-category-list');
       const catMap = new Map();
       state.categories.forEach(c => catMap.set(c.name, Number(c.budget) || 0));
@@ -1459,10 +1426,9 @@
     }
 
     function escapeAttr(str) {
-      return String(str || '').replace(/\/g, '\\').replace(/'/g, "\'");
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
-    // ==================== 탭 전환 및 월 이동 ====================
     function switchTab(tabName, mode) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('panel-' + tabName).classList.add('active');
@@ -1472,7 +1438,7 @@
       });
 
       if (tabName === 'entry') {
-        document.getElementById('entry-date').value = selectedDate || `${getMonthKey()}-03`;
+        document.getElementById('entry-date').value = selectedDate || getTodayIso();
         setEntryType(mode || 'expense');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1504,7 +1470,6 @@
       renderCalendar(computeSummary());
     });
 
-    // ==================== 지출 / 급여외 수익금 입력 & 계산기 ====================
     function setEntryType(type) {
       entryType = type;
       const expBtn = document.getElementById('mode-expense-btn');
@@ -1518,14 +1483,14 @@
         incBtn.style.background = 'var(--sage-50)';
         incBtn.style.color = 'var(--sage-700)';
         extraFields.style.display = 'block';
-        label.textContent = '총 결제금액 (원)';
+        label.textContent = '총 결제금액 (원, 1원 단위 가능)';
       } else {
         incBtn.style.background = 'var(--sage-500)';
         incBtn.style.color = 'var(--white)';
         expBtn.style.background = 'var(--sage-50)';
         expBtn.style.color = 'var(--sage-700)';
         extraFields.style.display = 'none';
-        label.textContent = '급여외 수익 금액 (원)';
+        label.textContent = '급여외 수익 금액 (원, 1원 단위 가능)';
       }
       populateEntryCategories();
       updateInstallmentCalc();
@@ -1555,7 +1520,6 @@
 
     document.getElementById('entry-category').addEventListener('change', toggleCustomCategoryInput);
 
-    // 사칙연산 계산기 (eval 없이 안전하게 계산)
     function calcInput(val) {
       const inp = document.getElementById('entry-amount');
       inp.value = (inp.value || '') + val;
@@ -1642,7 +1606,7 @@
         }
       }
 
-      const date = document.getElementById('entry-date').value || `${getMonthKey()}-03`;
+      const date = document.getElementById('entry-date').value || getTodayIso();
       const desc = document.getElementById('entry-desc').value.trim() || category;
       const payment = document.getElementById('entry-payment').value;
       const installments = entryType === 'expense' ? getInstallmentMonths() : 1;
@@ -1677,7 +1641,6 @@
       showToast('내역이 삭제되었습니다.');
     }
 
-    // ==================== 고정지출 등록/수정/삭제 ====================
     document.getElementById('fixed-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const editId = document.getElementById('fixed-edit-id').value;
@@ -1730,7 +1693,6 @@
       showToast('고정지출이 삭제되었습니다.');
     }
 
-    // ==================== 모달 제어 (급여 / 항목·예산 / 알림) ====================
     function openSalaryModal() {
       const mKey = getMonthKey();
       document.getElementById('salary-modal-title').textContent = `${state.month}월 급여 입력`;
@@ -1786,7 +1748,6 @@
       openModal('alert-modal');
     });
 
-    // ==================== 내보내기 & 전체 초기화 ====================
     document.getElementById('btn-export-csv').addEventListener('click', () => {
       const summary = computeSummary();
       const rows = [['구분', '날짜', '카테고리', '내용', '결제수단', '총결제금액', '할부개월', '당월반영금액']];
@@ -1805,8 +1766,7 @@
           getMonthlyAmount(tx)
         ]);
       });
-      const csv = '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('
-');
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1826,7 +1786,6 @@
       showToast('모든 가계부 데이터가 0원으로 초기화되었습니다.');
     });
 
-    // 앱 시작
     renderAll();
   </script>
 </body>
