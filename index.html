@@ -22,6 +22,8 @@
       --danger-bg: #FDECEF;
       --warn: #B76E00;
       --warn-bg: #FFF5DC;
+      --card-blue: #2B6CB0;
+      --card-blue-bg: #EBF4FF;
       --white: #FFFFFF;
       --radius-xl: 22px;
       --radius-lg: 16px;
@@ -249,6 +251,18 @@
       margin-top: 8px;
     }
 
+    .credit-notice-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--sage-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--card-blue);
+      font-weight: 600;
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -298,6 +312,13 @@
 
     .tile-val.expense {
       color: var(--danger);
+    }
+
+    .tile-sub-note {
+      font-size: 11px;
+      color: var(--card-blue);
+      font-weight: 600;
+      margin-top: 1px;
     }
 
     .btn-sm {
@@ -383,6 +404,7 @@
     .badge-warn { background: var(--warn-bg); color: var(--warn); }
     .badge-danger { background: var(--danger-bg); color: var(--danger); }
     .badge-neutral { background: var(--cream-100); color: var(--text-sub); }
+    .badge-card { background: var(--card-blue-bg); color: var(--card-blue); }
 
     .empty-box {
       text-align: center;
@@ -643,6 +665,17 @@
     .mini-btn.del {
       color: var(--danger);
     }
+
+    .info-callout {
+      background: var(--card-blue-bg);
+      color: var(--card-blue);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 11px;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
@@ -696,13 +729,13 @@
           <div class="card-header">
             <div>
               <div class="card-title" id="home-card-month">12월 요약</div>
-              <div class="card-sub">각 칸을 눌러 직접 금액을 입력·수정하세요 (1원 단위 가능)</div>
+              <div class="card-sub">신용카드 사용액은 당월 남은금액에서 빠지지 않고 별도 집계됩니다</div>
             </div>
           </div>
 
           <div class="balance-hero">
             <div class="balance-top">
-              <span>남은금액</span>
+              <span>남은금액 (현금·체크·고정비 반영)</span>
               <span id="remain-rate-text">잔여 0%</span>
             </div>
             <div class="balance-amount" id="remain-amount-text">0원</div>
@@ -711,7 +744,11 @@
             </div>
             <div class="balance-meta">
               <span>총 수입 <strong id="total-income-text">0원</strong></span>
-              <span>총 지출 <strong id="total-expense-text">0원</strong></span>
+              <span>실출금 지출 <strong id="total-expense-text">0원</strong></span>
+            </div>
+            <div class="credit-notice-bar">
+              <span>신용카드 사용분 (다음달 청구 예정 · 남은금액 미차감)</span>
+              <strong id="credit-pending-text">0원</strong>
             </div>
           </div>
 
@@ -743,9 +780,10 @@
             <button type="button" class="summary-tile" onclick="switchTab('calendar')">
               <div class="tile-top">
                 <span>고정지출외 (당월)</span>
-                <span class="tile-action">할부반영</span>
+                <span class="tile-action">내역보기</span>
               </div>
               <div class="tile-val expense" id="tile-var-sum">0원</div>
+              <div class="tile-sub-note" id="tile-credit-sub">신용카드 0원 (익월청구)</div>
             </button>
           </div>
         </div>
@@ -765,7 +803,7 @@
           <div class="card-header">
             <div>
               <div class="card-title">고정지출외 지출항목</div>
-              <div class="card-sub">목표 예산을 설정하면 80% 주의 / 초과 알림이 뜹니다</div>
+              <div class="card-sub">카테고리별 사용액은 신용카드 포함 전체 지출 기준으로 합산됩니다</div>
             </div>
             <button type="button" class="btn-sm" onclick="openCategoryModal()">+ 항목/예산</button>
           </div>
@@ -789,7 +827,7 @@
           <div class="card-header">
             <div>
               <div class="card-title" id="ledger-heading">전체 내역</div>
-              <div class="card-sub">할부 결제는 당월 반영 금액으로 합산됩니다</div>
+              <div class="card-sub">신용카드 결제는 '익월청구(미차감)' 배지로 구분됩니다</div>
             </div>
             <button type="button" class="btn-sm" onclick="switchTab('entry', 'expense')">+ 입력</button>
           </div>
@@ -858,7 +896,7 @@
                   <label for="entry-payment">결제수단</label>
                   <select id="entry-payment">
                     <option value="체크카드">체크카드</option>
-                    <option value="신용카드">신용카드</option>
+                    <option value="신용카드">신용카드 (남은금액 미차감)</option>
                     <option value="계좌이체">계좌이체</option>
                     <option value="간편결제">간편결제</option>
                     <option value="현금">현금</option>
@@ -878,6 +916,10 @@
                 </div>
               </div>
 
+              <div class="info-callout" id="credit-card-callout" style="display:none;">
+                신용카드 결제분은 다음 달 카드대금으로 청구되므로 <strong>이번 달 남은금액에서는 차감되지 않습니다.</strong> (카테고리 지출과 신용카드 사용 합계에는 표시됩니다.)
+              </div>
+
               <div class="form-group" id="custom-inst-wrap" style="display:none;">
                 <label for="entry-custom-inst">할부 개월 수 입력</label>
                 <input type="number" id="entry-custom-inst" min="1" max="60" step="1" value="4" />
@@ -885,7 +927,7 @@
 
               <div class="balance-hero" id="installment-info-box" style="display:none; padding:10px 12px;">
                 <div class="balance-top">
-                  <span>당월 반영 금액 (총금액 ÷ 할부개월)</span>
+                  <span>월 할부 청구 예정액 (총금액 ÷ 할부개월)</span>
                   <span id="installment-monthly-text">0원</span>
                 </div>
               </div>
@@ -901,7 +943,7 @@
           <div class="card-header">
             <div>
               <div class="card-title">고정지출 등록</div>
-              <div class="card-sub">1원 단위 입력 가능 · 만료일·갱신일 입력 시 D-Day 자동 계산</div>
+              <div class="card-sub">1원 단위 입력 가능 · 전월 카드값이나 고정비 모두 이곳에 등록하세요</div>
             </div>
           </div>
 
@@ -909,7 +951,7 @@
             <input type="hidden" id="fixed-edit-id" value="" />
             <div class="form-group">
               <label for="fixed-name">고정지출 항목명</label>
-              <input type="text" id="fixed-name" placeholder="예: 키움, 월세, 휴대폰 요금" required />
+              <input type="text" id="fixed-name" placeholder="예: 카드대금, 키움, 월세, 통신비" required />
             </div>
 
             <div class="form-row-3">
@@ -1088,6 +1130,10 @@
       return Math.round((Number(tx.totalAmount) || 0) / inst);
     }
 
+    function isCreditCardTx(tx) {
+      return tx.type === 'expense' && tx.payment === '신용카드';
+    }
+
     function getExpiryInfo(expiryDate) {
       if (!expiryDate) {
         return { text: '만료일 없음', cls: 'badge-neutral', urgent: false, diff: null };
@@ -1129,7 +1175,8 @@
       const monthTxs = state.transactions.filter(tx => tx.date && tx.date.startsWith(mKey));
 
       let extraIncome = 0;
-      let varExpense = 0;
+      let cashVarExpense = 0;     // 남은금액에서 실제로 차감되는 변동지출 (체크/현금/이체/간편결제)
+      let creditCardExpense = 0;  // 신용카드 사용분 (다음달 청구 -> 남은금액 미차감)
       const spentByCategory = {};
 
       monthTxs.forEach(tx => {
@@ -1137,7 +1184,11 @@
         if (tx.type === 'income') {
           extraIncome += amt;
         } else {
-          varExpense += amt;
+          if (isCreditCardTx(tx)) {
+            creditCardExpense += amt;
+          } else {
+            cashVarExpense += amt;
+          }
           const cat = tx.category || '미분류';
           spentByCategory[cat] = (spentByCategory[cat] || 0) + amt;
         }
@@ -1145,17 +1196,21 @@
 
       const fixedSum = state.fixedExpenses.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
       const totalIncome = salary + extraIncome;
-      const totalExpense = fixedSum + varExpense;
-      const remaining = totalIncome - totalExpense;
+      // 남은금액 계산 시 신용카드 사용분은 제외하고 고정지출 + 현금/체크 지출만 차감
+      const totalCashOut = fixedSum + cashVarExpense;
+      const remaining = totalIncome - totalCashOut;
+      const totalAllVarExpense = cashVarExpense + creditCardExpense;
 
       return {
         mKey,
         salary,
         extraIncome,
         fixedSum,
-        varExpense,
+        cashVarExpense,
+        creditCardExpense,
+        totalAllVarExpense,
         totalIncome,
-        totalExpense,
+        totalCashOut,
         remaining,
         monthTxs,
         spentByCategory
@@ -1219,10 +1274,12 @@
       document.getElementById('tile-extra-income').textContent = '+' + formatWon(summary.extraIncome);
       document.getElementById('tile-fixed-sum').textContent = formatWon(summary.fixedSum);
       document.getElementById('tile-fixed-count').textContent = `${state.fixedExpenses.length}건`;
-      document.getElementById('tile-var-sum').textContent = formatWon(summary.varExpense);
+      document.getElementById('tile-var-sum').textContent = formatWon(summary.totalAllVarExpense);
+      document.getElementById('tile-credit-sub').textContent = `신용카드 ${formatWon(summary.creditCardExpense)} (익월청구)`;
 
       document.getElementById('total-income-text').textContent = formatWon(summary.totalIncome);
-      document.getElementById('total-expense-text').textContent = formatWon(summary.totalExpense);
+      document.getElementById('total-expense-text').textContent = formatWon(summary.totalCashOut);
+      document.getElementById('credit-pending-text').textContent = formatWon(summary.creditCardExpense);
 
       const remainEl = document.getElementById('remain-amount-text');
       remainEl.textContent = formatWon(summary.remaining);
@@ -1360,6 +1417,7 @@
       const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
       ledgerEl.innerHTML = sorted.map(tx => {
         const isIncome = tx.type === 'income';
+        const isCard = isCreditCardTx(tx);
         const monthlyAmt = getMonthlyAmount(tx);
         const inst = Math.max(1, Number(tx.installments) || 1);
         return `
@@ -1368,6 +1426,7 @@
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span style="font-size:12px; color:var(--text-sub);">${tx.date.slice(5)}</span>
                 <strong style="font-size:14px;">${escapeHtml(tx.desc)}</strong>
+                ${isCard ? `<span class="badge badge-card">신용카드 · 익월청구</span>` : ''}
                 ${!isIncome && inst > 1 ? `<span class="badge badge-warn">${inst}개월 할부 (총 ${formatWon(tx.totalAmount)})</span>` : ''}
               </div>
               <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">
@@ -1375,7 +1434,7 @@
               </div>
             </div>
             <div style="text-align:right;">
-              <div style="font-size:14px; font-weight:800; color:${isIncome ? 'var(--sage-500)' : 'var(--text-main)'};">
+              <div style="font-size:14px; font-weight:800; color:${isIncome ? 'var(--sage-500)' : (isCard ? 'var(--card-blue)' : 'var(--text-main)')};">
                 ${isIncome ? '+' : '-'}${formatWon(monthlyAmt)}
               </div>
               <button type="button" class="mini-btn del" style="margin-top:4px;" onclick="deleteTransaction('${tx.id}')">삭제</button>
@@ -1426,7 +1485,7 @@
     }
 
     function escapeAttr(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return String(str || '').replace(/\/g, '\\').replace(/'/g, "\'");
     }
 
     function switchTab(tabName, mode) {
@@ -1470,6 +1529,12 @@
       renderCalendar(computeSummary());
     });
 
+    function updateCreditCallout() {
+      const pay = document.getElementById('entry-payment').value;
+      const box = document.getElementById('credit-card-callout');
+      box.style.display = (entryType === 'expense' && pay === '신용카드') ? 'block' : 'none';
+    }
+
     function setEntryType(type) {
       entryType = type;
       const expBtn = document.getElementById('mode-expense-btn');
@@ -1494,6 +1559,7 @@
       }
       populateEntryCategories();
       updateInstallmentCalc();
+      updateCreditCallout();
     }
 
     function populateEntryCategories() {
@@ -1519,6 +1585,7 @@
     }
 
     document.getElementById('entry-category').addEventListener('change', toggleCustomCategoryInput);
+    document.getElementById('entry-payment').addEventListener('change', updateCreditCallout);
 
     function calcInput(val) {
       const inp = document.getElementById('entry-amount');
@@ -1631,7 +1698,13 @@
       saveState();
       renderAll();
       switchTab('home');
-      showToast(entryType === 'expense' ? '지출이 저장되었습니다.' : '급여외 수익금이 저장되었습니다.');
+      if (entryType === 'income') {
+        showToast('급여외 수익금이 저장되었습니다.');
+      } else if (payment === '신용카드') {
+        showToast('신용카드 내역 저장 (남은금액에서는 차감되지 않습니다)');
+      } else {
+        showToast('지출이 저장되었습니다.');
+      }
     });
 
     function deleteTransaction(id) {
@@ -1750,11 +1823,12 @@
 
     document.getElementById('btn-export-csv').addEventListener('click', () => {
       const summary = computeSummary();
-      const rows = [['구분', '날짜', '카테고리', '내용', '결제수단', '총결제금액', '할부개월', '당월반영금액']];
+      const rows = [['구분', '날짜', '카테고리', '내용', '결제수단', '총결제금액', '할부개월', '당월반영금액', '남은금액차감여부']];
       state.fixedExpenses.forEach(fx => {
-        rows.push(['고정지출', `매월 ${fx.payDay}일`, '고정지출', fx.name, '자동이체', fx.amount, 1, fx.amount]);
+        rows.push(['고정지출', `매월 ${fx.payDay}일`, '고정지출', fx.name, '자동이체', fx.amount, 1, fx.amount, '차감']);
       });
       summary.monthTxs.forEach(tx => {
+        const isCard = isCreditCardTx(tx);
         rows.push([
           tx.type === 'income' ? '급여외수익' : '지출',
           tx.date,
@@ -1763,7 +1837,8 @@
           tx.payment || '-',
           tx.totalAmount,
           tx.installments || 1,
-          getMonthlyAmount(tx)
+          getMonthlyAmount(tx),
+          tx.type === 'income' ? '수입합산' : (isCard ? '미차감(익월청구)' : '차감')
         ]);
       });
       const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
